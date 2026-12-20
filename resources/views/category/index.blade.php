@@ -31,7 +31,7 @@
                                     <a href="{{ route('category.edit', $c->id)}}">
                                         <x-primary-button>Edit</x-primary-button>
                                     </a>
-                                    <form action="post" action="{{ route('category.destroy',$c->id)}}" class="inline ml-1">
+                                    <form method="POST" action="{{ route('category.destroy',$c->id)}}" class="inline ml-1">
                                     @csrf
                                     @method('DELETE')
                                     <x-danger-button>Hapus</x-danger-button>
