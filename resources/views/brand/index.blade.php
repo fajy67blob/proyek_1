@@ -13,7 +13,7 @@
                         <x-primary-button>Tambah</x-primary-button>
                     </a>
                     <table class="w-full">
-                        <thead class="bg-blue-100">
+                        <thead class="bg-green-100">
                             <tr>
                                 <td class="p-3">No</td>
                                 <td class="p-3">Nama</td>

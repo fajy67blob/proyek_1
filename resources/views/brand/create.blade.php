@@ -17,7 +17,7 @@
                     <x-input-error :messages="$errors->get('name')" class="mt-2" />
                 </div>
                 <div>
-                    <x-input-label for="country" :value="__('Deskripsi')" />
+                    <x-input-label for="country" :value="__('Negara')" />
                     <x-text-input id="country" class="block mt-1 w-full" type="text" name="country" :value="old('country')" required autofocus autocomplete="country" />
                     <x-input-error :messages="$errors->get('country')" class="mt-2" />
                 </div>

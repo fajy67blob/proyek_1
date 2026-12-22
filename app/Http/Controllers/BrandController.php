@@ -51,7 +51,7 @@ class BrandController extends Controller
     public function edit(String $id)
     {
         $brand = Brand::find($id);
-        return view('brand.update', compact('brand'));
+        return view('brand.edit', compact('brand'));
     }
 
     /**

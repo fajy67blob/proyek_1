@@ -10,4 +10,8 @@ class Brand extends Model
         'name',
         'country'
     ];
+
+    public function product() {
+        return $this->hasMany(Product::class);
+    }
 }
