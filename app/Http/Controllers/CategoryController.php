@@ -29,7 +29,12 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'description' => 'required'
+        ]);
+        Category::create($request->all());
+        return redirect()->route('category.index');
     }
 
     /**
@@ -43,24 +48,31 @@ class CategoryController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Category $category)
+    public function edit(String $id)
     {
-        //
+        $category = Category::find($id);
+        return view('category.edit', compact('category'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Category $category)
+    public function update(Request $request, String $id)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required',
+            'description' => 'required'
+        ]);
+        Category::find($id)->update($validated);
+        return redirect()->route('category.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Category $category)
+    public function destroy(String $id)
     {
-        //
+        Category::destroy($id);
+        return redirect()->route('category.index');
     }
 }
